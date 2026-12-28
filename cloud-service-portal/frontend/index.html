@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Cloud Service Portal</title>
+</head>
+<body>
+    <h1>Cloud Service Portal</h1>
+    <p>Internes Serviceportal</p>
+
+    <h2>Systemstatus</h2>
+    <p id="status">Backend wird geprüft...</p>
+
+    <script>
+        fetch("/api/health")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("status").innerText =
+                    "Backend: " + data.status +
+                    " | Datenbank: " + data.database;
+            })
+            .catch(() => {
+                document.getElementById("status").innerText =
+                    "Backend nicht erreichbar";
+            });
+    </script>
+</body>
+</html>
