@@ -34,3 +34,15 @@ spec:
                 name: postgresql-config
             - secretRef:
                 name: postgresql-secret
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 20
